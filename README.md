@@ -1,7 +1,33 @@
 # 🔍 GitHub Repository Validator
-## Production-Grade Hybrid AI Scanner
+# GitHub Repository Validator
 
-A scalable, parallel GitHub repository security and quality scanner combining **rule-based fast scanning** with **Claude LLM deep scanning**. Generates professional Excel reports and provides a real-time localhost dashboard.
+A tool that scans a GitHub repository for common security and code-quality
+issues. It combines a rule-based (regex and syntax) scanner with an optional
+Claude-based deep scan, scans files in parallel and generates an Excel report.
+A Flask dashboard and SQLite scan history are included.
+
+## Project Status
+
+Built with AI assistance. I reviewed the code, fixed bugs found during
+testing, and can explain how each module works.
+
+### Tested (Windows, Python 3.11)
+- Unit tests: `python -m unittest tests.test_scanner` (14 tests pass)
+- CLI scan of a public GitHub repository: 8 files scanned, 0 failures
+- Excel report generation
+
+### Not tested
+- Claude deep scan: no API key available, and a dependency (`jiter`)
+  was blocked by Windows Application Control on my machine
+- Flask dashboard
+- GitHub Actions workflow (edited but not run)
+- Incremental scan: GitHub API returned 429, so the tool fell back
+  to a full scan
+
+### Known limitations
+- The fast scan is regex-based, so it can produce false positives
+  and miss issues.
+- The dashboard has no authentication. Run it locally only.
 
 ---
 
@@ -148,7 +174,7 @@ Full line-level issue details:
 ## 🧪 Running Tests
 
 ```bash
-python -m pytest tests/ -v
+python -m unittest tests.test_scanner -v
 ```
 
 ---
@@ -194,5 +220,3 @@ File
 - Git installed and in PATH
 - Internet access (to clone repos and call Anthropic API)
 =======
-# GitHub-Automation-Tool
->>>>>>> 99d1e87cdc71f0004b559ff56030d4ab91d2341f

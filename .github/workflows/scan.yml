@@ -26,11 +26,11 @@ jobs:
       - name: Create uploads folder
         run: mkdir -p uploads
 
-      - name: Run Scanner (Incremental)
+      -       - name: Run Scanner (Incremental)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python main.py --url "${{ github.event.inputs.repo_url }}" --dashboard False
+          REPO_URL: ${{ github.event.inputs.repo_url }}
+        run: python main.py --url "$REPO_URL"
 
       - name: Upload Report
         uses: actions/upload-artifact@v4

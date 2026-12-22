@@ -9,7 +9,6 @@ import time
 import shutil
 import tempfile
 import traceback
-import chardet
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, Any, List, Optional, Callable
 

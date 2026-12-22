@@ -19,7 +19,7 @@ import openpyxl
 from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.chart import PieChart, BarChart, Reference
-from openpyxl.chart.label import DataLabel
+from openpyxl.chart.label import DataLabelList
 
 from modules.logger import getLogger
 
@@ -449,7 +449,7 @@ def _addPieChart(ws, summary: Dict[str, Any]):
         catRef  = Reference(ws, min_col=4, min_row=4, max_row=7)
         pie.add_data(dataRef)
         pie.set_categories(catRef)
-        pie.dataLabels           = DataLabel()
+        pie.dataLabels = DataLabelList()
         pie.dataLabels.showPercent   = True
         pie.dataLabels.showCatName   = True
 

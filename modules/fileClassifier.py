@@ -31,6 +31,7 @@ def classifyFile(filePath: str) -> str:
         "vagrantfile": "Config",
         "gemfile": "Config",
         "procfile": "Config",
+        ".env": "Config",
         "rakefile": "Backend",
     }
     return noExtNames.get(basename, "Unknown")

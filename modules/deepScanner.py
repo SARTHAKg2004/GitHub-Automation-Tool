@@ -106,13 +106,15 @@ def deepScanFile(
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-5-5",
             max_tokens=1500,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": userMessage}],
             timeout=Config.LLM_TIMEOUT_SECONDS,
         )
-        rawText = response.content[0].text.strip()
+        rawText = "".join(
+    block.text for block in response.content if block.type == "text"
+).strip()
 
         # Strip markdown fences if present
         rawText = re.sub(r"^```[a-z]*\n?", "", rawText)

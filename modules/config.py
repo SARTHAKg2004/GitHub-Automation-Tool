@@ -66,7 +66,7 @@ class Config:
         (r'\bpickle\.loads?\s*\(', "Unsafe pickle deserialization", "High", "Security"),
         (r'__import__\s*\(', "Dynamic __import__ usage", "Medium", "Security"),
         (r'(?i)(input|raw_input)\s*\(', "Unvalidated user input", "Low", "Security"),
-        (r'time\.sleep\s*\([5-9]\d*\.\d*|\d{2,}', "Long sleep call may cause performance issues", "Low", "Performance"),
+        (r'time\.sleep\s*\(\s*(?:[5-9]|\d{2,})', "Long sleep call may cause performance issues", "Low", "Performance"),
         (r'\bSELECT\s+\*\s+FROM\b', "SELECT * query — performance issue", "Low", "Performance"),
         (r'(?i)format_string|%s.*sql|f".*SELECT', "Possible SQL injection via string format", "High", "Security"),
     ]
