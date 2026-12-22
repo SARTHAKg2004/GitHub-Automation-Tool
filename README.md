@@ -1,4 +1,3 @@
-# 🔍 GitHub Repository Validator
 # GitHub Repository Validator
 
 A tool that scans a GitHub repository for common security and code-quality
@@ -58,7 +57,7 @@ github_validator/
 │   └── db.py                  ← SQLite scan history persistence
 │
 ├── tests/
-│   └── test_scanner.py        ← pytest unit tests
+│   └── test_scanner.py        ← unit tests
 │
 ├── logs/
 │   ├── scanLogs.log           ← Auto-created: INFO+ scan events
@@ -219,4 +218,3 @@ File
 - Python 3.10+
 - Git installed and in PATH
 - Internet access (to clone repos and call Anthropic API)
-=======
